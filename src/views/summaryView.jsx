@@ -1,55 +1,41 @@
 // un-comment when needed:
-//import {sortIngredients} from "/src/utilities.js";
-//import "/src/style.css"
+import {sortIngredients} from "/src/utilities.js";
+import "/src/style.css"
 
 /* Functional JSX component. Name must start with capital letter */
 export function SummaryView(props){
+    const personText = props.people === 1 ? "person" : "persons";
+    const sortedIngredients = sortIngredients(props.ingredients || []);
     return (
-            <div className="debug">
+        <div className="debug">
+            Summary for <span title="nr guests">{props.people}</span> {personText}:
 
-  
-
-
-              {/* TW 1.2 note the syntax: {JS_expression_or_comment} */}
-              Summary for <span title="nr guests">{props.people}</span> persons:
-
-
-
-
-              {/* TW 1.3: remove this line (and the TW1.3 one below) to uncomment
-
-              <table>
+            <table>
                 <thead>
-                  <tr>
+                <tr>
                     <th>Name</th>
                     <th>Aisle</th>
                     <th>Quantity</th>
                     <th>unit</th>
-                  </tr>
+                </tr>
                 </thead>
                 <tbody>
-                  { //  <---- in JSX/HTML, with this curly brace, we go back to JavaScript
-                    // Here Array Rendering is used to generate a table row for each element of the ingredients prop (an array) 
-                    props.TODO?.map(ingredientTableRowCB)
-                  }
+                {
+                    sortedIngredients.map(ingredientTableRowCB)
+                }
                 </tbody>
-              </table>
-
-              TW 1.3: remove this line to uncomment */} 
-
-
-
-
-            </div>
+            </table>
+        </div>
     );
-    
+
     /* callback for Array Rendering in TW 1.3 */
     function ingredientTableRowCB(ingr){
+        const totalAmount = (ingr.amount * props.people).toFixed(2);
         return <tr key={ /* Reflect on what's a key in array rendering! */ ingr.id } >
                  <td>{ingr.name}</td>
-                 <td>TODO aisle</td>
-                 <td className="TODO">TODO qty</td>
-                 <td> TODO unit </td>
+                 <td>{ingr.aisle}</td>
+                 <td className="number">{totalAmount}</td>
+                 <td>{ingr.unit||""}</td>
                </tr>;
     }
 }

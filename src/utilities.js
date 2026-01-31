@@ -1,27 +1,49 @@
 /* uncomment the export below to enable the 1.1.2 test suite! */
-/* export */ function compareIngredientsCB(ingredientA, ingredientB){
-    return // TODO
+export function compareIngredientsCB(ingredientA, ingredientB){
+    if(ingredientA.aisle < ingredientB.aisle) return -1;
+    if(ingredientA.aisle > ingredientB.aisle) return 1;
+
+    if(ingredientA.name < ingredientB.name) return -1;
+    if(ingredientA.name > ingredientB.name) return 1;
+
+    return 0;
 }
 
 export function sortIngredients(ingredients){
-    return // TODO
+    return [...ingredients].sort(compareIngredientsCB);
 }
 
-/* export */ function isKnownTypeCB(type){
+export function isKnownTypeCB(type){
     // don't forget the return keyword (goes for all functions below)
+    return type === "starter" || type === "main course" || type === "dessert";
 }
 
 export function dishType(dish){
+    if(!dish.dishTypes) return "";
+    return dish.dishTypes.find(isKnownTypeCB)||"";
 }
 
-/* export */ function compareDishesCB(dishA, dishB){
+export function compareDishesCB(dishA, dishB){
+    const order = { "": 0, "starter": 1, "main course": 2, "dessert": 3 };
+
+    const typeA = dishType(dishA);
+    const typeB = dishType(dishB);
+
+    if(order[typeA] < order[typeB]) return -1;
+    if(order[typeA] > order[typeB]) return 1;
+    return 0;
 }
 
 
 export function sortDishes(dishes){
+    return [...dishes].sort(compareDishesCB);
 }
 
-/*export */ function menuPrice(dishesArray){
+export function menuPrice(dishesArray){
+    function menuPriceCB(sum, dish){
+        return sum + dish.pricePerServing;
+    }
+    return dishesArray.reduce(menuPriceCB, 0);
  
 }
 
@@ -33,7 +55,7 @@ export function sortDishes(dishes){
    
    As this is not an algorithm course, the function is mostly written but you have 2 callback passing TODOs.
 */
-function shoppingList(dishes){
+export function shoppingList(dishes){
     const result={}; // object used as mapping between ingredient ID and ingredient object
 
     // we define the callback inside the function, though this is not strictly needed in this case. But see below.
@@ -63,9 +85,9 @@ function shoppingList(dishes){
         }
     }
 
-    const arrayOfIngredientArrays= dishes.map(/*TODO pass the callback that transforms a dish to its ingredients */);
+    const arrayOfIngredientArrays= dishes.map(keepJustIngredientsCB);
     const allIngredients= arrayOfIngredientArrays.flat();    
-    allIngredients.forEach(/* TODO: pass the callback that treats an ingredient */);
+    allIngredients.forEach(ingredientCB);
 
     // Note: the 3 lines above can be written as a function chain:
     // dishes.map(callback1).flat().forEach(callback2);
