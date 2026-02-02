@@ -16,7 +16,7 @@ export function SidebarView(props){
             props.onRemoveDish(dish);
         }
 
-        // ✅ 添加菜品点击回调
+        // 添加菜品点击回调
         function dishClickACB(){
             props.onDishClick(dish);
         }
@@ -29,7 +29,7 @@ export function SidebarView(props){
                     </button>
                 </td>
                 <td>
-                    {/* ✅ 添加 onClick 事件 */}
+                    {/* 添加 onClick 事件 */}
                     <a href={"#details/" + dish.id} onClick={dishClickACB}>
                         {dish.title}
                     </a>

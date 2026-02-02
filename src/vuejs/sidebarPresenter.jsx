@@ -14,7 +14,7 @@ export function Sidebar(props){
         props.model.removeFromMenu(dish);
     }
 
-    // ✅ 添加菜品点击处理
+    // 添加菜品点击处理
     function dishClickACB(dish){
         props.model.setCurrentDishId(dish.id);
     }
@@ -25,7 +25,7 @@ export function Sidebar(props){
             dishes={props.model.dishes}
             onNumberChange={numberChangeACB}
             onRemoveDish={removeDishACB}
-            onDishClick={dishClickACB}  // ✅ 传递新的回调
+            onDishClick={dishClickACB}  // 传递新的回调
         />
     );
 }
