@@ -48,7 +48,7 @@ export function SidebarView(props){
             <div>
                 <button
                     onClick={decreaseGuestsACB}
-                    disabled={props.number <= 1}
+                    disabled={props.number <= 1}//如果人数 ≤ 1 这个按钮 不可点击（灰掉）
                 >
                     -
                 </button>
