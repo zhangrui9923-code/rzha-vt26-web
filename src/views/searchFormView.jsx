@@ -12,7 +12,7 @@ export function SearchFormView(props) {
     }
 
     function onSearchButtonACB() {
-        // ✅ 改用 onDoSearch
+        //  改用 onDoSearch
         if (props.onDoSearch) {
             props.onDoSearch();
         }

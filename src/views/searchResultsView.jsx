@@ -1,6 +1,6 @@
 export function SearchResultsView(props) {
     function dishItemCB(dish) {
-        // ✅ 改成 ACB 结尾（异步回调）
+        //  改成 ACB 结尾（异步回调）
         function dishClickACB() {
             if (props.onDishClick) {
                 props.onDishClick(dish);
