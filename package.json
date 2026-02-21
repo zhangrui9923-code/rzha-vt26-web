@@ -8,14 +8,14 @@
     "serve": "vite preview"
   },
   "dependencies": {
-    "firebase": "latest",
+    "firebase": "^12.9.0",
     "mobx": "latest",
     "mobx-react-lite": "latest",
     "react": "latest",
     "react-dom": "latest",
     "react-router-dom": "latest",
     "vue": "latest",
-    "vue-router": "latest"
+    "vue-router": "^5.0.3"
   },
   "devDependencies": {
     "@babel/core": "latest",

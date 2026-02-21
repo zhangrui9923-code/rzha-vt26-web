@@ -37,6 +37,11 @@ export function SearchFormView(props) {
             <button onClick={onSearchButtonACB}>
                 Search!
             </button>
+            <button onClick={function goToSummaryACB() {
+                window.location.hash = "#/summary";
+            }}>
+                Summary
+            </button>
         </div>
     );
 }

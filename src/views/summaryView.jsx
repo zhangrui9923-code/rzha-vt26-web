@@ -8,6 +8,11 @@ export function SummaryView(props){
     const sortedIngredients = sortIngredients(props.ingredients || []);
     return (
         <div className="debug">
+            <button style={{float: "right"}} onClick={function backToSearchACB() {
+                window.location.hash = "#/search";
+            }}>
+                Back to search!
+            </button>
             Summary for <span title="nr guests">{props.people}</span> {personText}:
 
             <table>
@@ -29,7 +34,7 @@ export function SummaryView(props){
     );
 
     /* callback for Array Rendering in TW 1.3 */
-    function ingredientTableRowCB(ingr){
+    function ingredientTableRowCB(ingr) {
         const totalAmount = (ingr.amount * props.people).toFixed(2);
         return <tr key={ /* Reflect on what's a key in array rendering! */ ingr.id } >
                  <td>{ingr.name}</td>

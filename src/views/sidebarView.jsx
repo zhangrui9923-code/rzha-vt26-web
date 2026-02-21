@@ -30,7 +30,7 @@ export function SidebarView(props){
                 </td>
                 <td>
                     {/* 添加 onClick 事件 */}
-                    <a href={"#details/" + dish.id} onClick={dishClickACB}>
+                    <a href="#/details"  onClick={dishClickACB}>
                         {dish.title}
                     </a>
                 </td>

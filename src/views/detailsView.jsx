@@ -3,6 +3,11 @@ export function DetailsView(props) {
         if (props.onAddToMenu) {
             props.onAddToMenu();
         }
+        window.location.hash = "#/search";
+    }
+
+    function cancelACB() {
+        window.location.hash = "#/search";
     }
 
     const dish = props.dishData;
@@ -46,7 +51,7 @@ export function DetailsView(props) {
                 >
                     Add to menu
                 </button>
-                <button>Cancel</button>
+                <button onClick={cancelACB}>Cancel</button>
             </div>
         </div>
     );
