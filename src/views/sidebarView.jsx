@@ -45,6 +45,8 @@ export function SidebarView(props){
 
     return (
         <div className="debug">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=250" alt="restaurant"
+                 style={{width: "100%"}}/>
             <div>
                 <button
                     onClick={decreaseGuestsACB}
